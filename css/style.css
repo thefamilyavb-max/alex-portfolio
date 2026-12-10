@@ -26,6 +26,35 @@ a:hover,
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+.link-arrow {
+  position: relative;
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  flex: 0 0 0.85em;
+  align-self: center;
+  margin-inline-start: 0.35em;
+  vertical-align: -0.04em;
+}
+.link-arrow::before,
+.link-arrow::after {
+  position: absolute;
+  content: "";
+}
+.link-arrow::before {
+  inset: 0.1em 0.1em auto auto;
+  width: 0.42em;
+  height: 0.42em;
+  border-top: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+}
+.link-arrow::after {
+  inset: 50% auto auto 50%;
+  width: 0.88em;
+  height: 1.5px;
+  background: currentColor;
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
 button,
 summary {
   cursor: pointer;
