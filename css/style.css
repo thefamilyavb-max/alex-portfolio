@@ -396,13 +396,7 @@ footer h2 {
   margin: 18px 0;
 }
 .case-section h2 {
-  margin-bottom: 14px;
-}
-.section-lead {
-  max-width: 62ch;
-  margin: 0 0 34px;
-  color: #c3cfdf;
-  line-height: 1.55;
+  margin-bottom: 38px;
 }
 .evidence {
   display: grid;
