@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>AmurMotors · Кейс Александра</title>
+
+    <!-- Общее оформление главной и страниц кейсов. -->
+    <link rel="stylesheet" href="css/style.css" />
+
+    <!-- Сначала загружается список слайдов, затем код галереи. -->
+    <script defer src="js/albums.js"></script>
+    <script defer src="js/portfolio.js"></script>
+  </head>
+  <body class="case-detail">
+    <!-- Шапка и навигация. -->
+    <header class="top wrap">
+      <a class="name" href="index.html">@mr.burdeinyi</a>
+      <a class="nav-contact" href="index.html#amurmotors">← К кейсам</a>
+    </header>
+
+    <!-- Подробный кейс: задача, выполненная работа и результат. -->
+    <main class="wrap case-read">
+      <header class="case-intro">
+        <p class="eyebrow">Автомобили · Reels и Shorts</p>
+        <h1>Автообзоры AmurMotors. <strong>43 тысячи</strong> просмотров у одного Shorts</h1>
+        <p class="case-lead">
+          AmurMotors — автодилер, который поставляет автомобили из Китая, Японии и Кореи.
+        </p>
+      </header>
+      <div class="feature case-overview">
+        <div class="case-copy case-summary">
+          <header class="case-client">
+            <h2>AmurMotors</h2>
+            <p>Автодилер · Импорт автомобилей</p>
+          </header>
+          <div class="compare amur-range" role="group" aria-label="Динамика просмотров">
+            <div>
+              <span>До</span>
+              <i aria-hidden="true"><u></u></i>
+              <b>300</b>
+            </div>
+            <div>
+              <span>После</span>
+              <i aria-hidden="true"><u></u></i>
+              <b>10 000+</b>
+            </div>
+          </div>
+          <small>Динамика просмотров по оценке автора.</small>
+          <div class="numbers">
+            <div>
+              <b>43 тыс.</b>
+              <span>просмотров одного Shorts</span>
+            </div>
+            <div>
+              <b>×166</b>
+              <span>рост охвата ролика</span>
+            </div>
+            <div>
+              <b>10</b>
+              <span>роликов</span>
+            </div>
+          </div>
+          <small>Рост охвата указан по данным автора.</small>
+          <dl class="case-brief">
+            <div>
+              <dt>Запрос</dt>
+              <dd>
+                Подготовить короткие обзоры для Instagram и YouTube Shorts, чтобы знакомить
+                зрителей с моделями дилера.
+              </dd>
+            </div>
+          </dl>
+          <p class="case-quick-title">Что сделали</p>
+          <ul class="case-checklist" role="list">
+            <li>Писал сценарии по материалам команды дилера</li>
+            <li>Нашёл оператора и руководил съёмками</li>
+            <li>Готовил описания к роликам</li>
+          </ul>
+        </div>
+
+        <!-- Ролики и скриншоты сопровождают весь рассказ о проекте. -->
+        <div class="case-media">
+          <div class="evidence">
+            <button
+              class="tile"
+              data-video="media/amur.mp4"
+              data-brand="AmurMotors"
+              aria-label="Смотреть ролик «Топ авто до 1 млн»"
+            >
+              <span class="frame">
+                <img loading="lazy" src="media/amur.jpg" alt="Топ авто до 1 млн" />
+                <span class="hover-action" aria-hidden="true">▶</span>
+                <span class="tag">Автообзор</span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div class="case-story">
+          <section id="case-start" aria-labelledby="case-start-heading">
+            <h2 id="case-start-heading">С чего начали</h2>
+            <p>
+              Дилер поставлял машины из Китая, Японии и Кореи. Нужно было собрать знания
+              сотрудников о каждой модели в короткий обзор, который интересно смотреть.
+            </p>
+          </section>
+          <section aria-labelledby="case-work-heading">
+            <h2 id="case-work-heading">Что сделали</h2>
+            <ul>
+              <li>
+                <strong>Сценарии.</strong> Задавал направление выпусков. Сотрудники дилера
+                объясняли особенности автомобилей, а я собирал из их объяснений сценарии.
+              </li>
+              <li>
+                <strong>Съёмки.</strong> Нашёл оператора, руководил съёмкой и подбирал локации
+                при необходимости.
+              </li>
+              <li>
+                <strong>Публикации.</strong> Писал описания и давал рекомендации по публикации
+                готовых видео.
+              </li>
+            </ul>
+          </section>
+          <section aria-labelledby="case-result-heading">
+            <h2 id="case-result-heading">Результат</h2>
+            <p>
+              По моей оценке, просмотры выросли с 300 до 10 000+. В рамках проекта
+              выпустили 10 роликов. Один из выпусков в YouTube Shorts набрал 43 тысячи просмотров.
+              Ролик «Топ авто до 1 млн» можно посмотреть в блоке выше.
+            </p>
+          </section>
+        </div>
+      </div>
+
+      <!-- Переход к следующему проекту и связь с автором. -->
+      <nav class="case-end" aria-label="Следующие действия">
+        <a href="case-factura.html">Следующий кейс · FACTURA TEXTILE →</a>
+        <a href="https://t.me/mr_burdeinyi">Обсудить проект ↗</a>
+      </nav>
+    </main>
+
+    <!-- Общее окно просмотра. Скрипт помещает выбранное изображение в #stage. -->
+    <dialog id="viewer" aria-labelledby="view-title">
+      <div class="bar">
+        <strong id="view-title"></strong>
+        <button id="close" aria-label="Закрыть">✕</button>
+      </div>
+      <div id="stage"></div>
+      <div id="pager">
+        <button id="prev" aria-label="Предыдущий слайд">←</button>
+        <span id="count" aria-live="polite"></span>
+        <button id="next" aria-label="Следующий слайд">→</button>
+      </div>
+    </dialog>
+  </body>
+</html>
