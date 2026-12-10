@@ -153,6 +153,12 @@ em {
 .intro .lead {
   margin: 26px 0 28px;
 }
+.intro .lead p {
+  margin: 0;
+}
+.intro .lead p + p {
+  margin-top: 12px;
+}
 .actions {
   gap: 24px;
   flex-wrap: wrap;
