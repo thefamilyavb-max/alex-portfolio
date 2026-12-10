@@ -216,6 +216,7 @@ function playInCard(button, item) {
   const player = el("video", "frame inline-video");
   player.controls = true;
   player.playsInline = true;
+  player.preload = "metadata";
   player.tabIndex = 0;
   player.setAttribute("aria-label", item.brand + " · " + item.title);
   card.append(player);
@@ -372,20 +373,3 @@ function restoreCase() {
 }
 restoreCase();
 window.addEventListener("hashchange", restoreCase);
-
-// Запускаем анимацию сравнения, когда шкала появляется в видимой части страницы.
-const comparisons = document.querySelectorAll(".compare");
-if (comparisons.length && "IntersectionObserver" in window) {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("in-view");
-          observer.unobserve(entry.target);
-        }
-      }
-    },
-    { threshold: 0.5 },
-  );
-  comparisons.forEach((comparison) => observer.observe(comparison));
-}

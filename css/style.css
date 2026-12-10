@@ -137,7 +137,11 @@ footer h2,
   line-height: 0.99;
 }
 .hero h1 {
-  font-size: clamp(54px, 5.6vw, 80px);
+  font-size: clamp(54px, 5.6vw, 74px);
+  text-wrap: balance;
+}
+.hero h1 em {
+  font-size: 0.88em;
 }
 em {
   font-family: var(--serif);
@@ -377,7 +381,13 @@ footer h2 {
   margin: 18px 0;
 }
 .case-section h2 {
-  margin-bottom: 38px;
+  margin-bottom: 14px;
+}
+.section-lead {
+  max-width: 62ch;
+  margin: 0 0 34px;
+  color: #c3cfdf;
+  line-height: 1.55;
 }
 .evidence {
   display: grid;
@@ -430,39 +440,6 @@ footer p:not(.eyebrow) {
   letter-spacing: -0.055em;
   margin-bottom: 3px;
 }
-.compare {
-  margin: 20px 0 10px;
-  display: grid;
-  gap: 12px;
-}
-.compare div {
-  display: grid;
-  grid-template-columns: 50px 1fr 98px;
-  gap: 10px;
-  align-items: center;
-  font-size: 0.88rem;
-}
-.compare b {
-  text-align: right;
-}
-.compare i,
-.compare u {
-  display: block;
-  height: 8px;
-  background: #323e53;
-  border-radius: 8px;
-}
-.compare u {
-  width: 100%;
-  background: #8eb2ff;
-}
-.compare div:first-child u {
-  background: #9ea4ac;
-  width: var(--comparison-start, 10%);
-}
-.amur-range {
-  --comparison-start: 3%;
-}
 .more:not([open]) {
   padding-top: 15px;
   margin-top: 20px;
@@ -498,19 +475,75 @@ summary {
 /* Блок об авторе и контакты. */
 .about {
   display: grid;
-  grid-template-columns: 0.72fr 1fr;
-  gap: 10%;
-  align-items: center;
+  grid-template-columns: minmax(260px, 0.72fr) minmax(0, 1fr);
+  gap: clamp(24px, 3vw, 40px) clamp(28px, 7vw, 96px);
+  align-items: start;
 }
-.about img {
-  max-height: 480px;
+.about-photo img {
+  width: 100%;
+  max-height: 600px;
+  height: auto;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
   /* Верхняя граница кадра сохраняет поле над головой при любой ширине. */
   object-position: center top;
-  border-radius: 3px;
+  border-radius: 6px;
 }
-.about > div {
-  max-width: 58ch;
+.about-copy {
+  max-width: 65ch;
+}
+.about-role {
+  margin: 14px 0 24px;
+  color: var(--blue);
+  font-weight: 750;
+  font-size: clamp(18px, 1.8vw, 24px);
+}
+.about-copy a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.about-cards {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 10px;
+}
+.about-card {
+  padding: clamp(18px, 2.6vw, 30px);
+  border-radius: 12px;
+  background: #ece9e1;
+}
+.about-card:nth-child(even) {
+  background: #e8eef9;
+}
+.about-card h3 {
+  margin: 0 0 10px;
+  font-size: clamp(20px, 1.7vw, 27px);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.about-card p {
+  margin: 0;
+}
+.about-quote {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: clamp(24px, 4vw, 46px);
+  border-radius: 12px;
+  background: var(--dark);
+  color: white;
+  font-family: var(--serif);
+  font-size: clamp(28px, 3.4vw, 50px);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.works-more {
+  display: inline-flex;
+  margin-top: 24px;
+  color: var(--blue);
 }
 footer {
   padding: 65px 0 22px;
@@ -602,7 +635,7 @@ dialog::backdrop {
 /* Форматы услуг: у каждого свой пример работы. */
 .service-options {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
   margin-top: 32px;
 }
@@ -610,12 +643,15 @@ dialog::backdrop {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding: clamp(22px, 3.5vw, 46px);
+  padding: clamp(22px, 2.8vw, 40px);
   background: #e8eef9;
   border-radius: 12px;
 }
-.service-options article + article {
+.service-options article:nth-child(2) {
   background: #ece9e1;
+}
+.service-options article:nth-child(3) {
+  background: #e9ede7;
 }
 .service-options h3,
 .process-steps h3 {
@@ -624,6 +660,7 @@ dialog::backdrop {
 }
 .service-options h3 {
   font-size: clamp(25px, 2.4vw, 38px);
+  text-wrap: balance;
 }
 .service-options p,
 .process-steps p,
@@ -644,6 +681,10 @@ dialog::backdrop {
   grid-template-columns: 0.9fr 1.1fr;
   gap: clamp(24px, 6vw, 90px);
   padding-top: 16px;
+}
+.project-start h2 {
+  font-size: clamp(32px, 4.4vw, 64px);
+  text-wrap: balance;
 }
 .process-steps {
   margin: 0;
@@ -733,12 +774,6 @@ dialog::backdrop {
   color: #ccdeff;
   font-variant-numeric: tabular-nums;
 }
-.compare u {
-  transform-origin: left;
-}
-.compare div:last-child u {
-  background: #a9c8ff;
-}
 summary::marker {
   color: #abc8fa;
 }
@@ -754,7 +789,7 @@ body:has(dialog[open]) {
   overflow: hidden;
 }
 
-/* Анимации открытия, смены карточек и сравнения показателей. */
+/* Анимации открытия и смены карточек. */
 @keyframes focus-in {
   from {
     opacity: 0.3;
@@ -768,11 +803,6 @@ body:has(dialog[open]) {
   }
 }
 
-@keyframes measure {
-  from {
-    transform: scaleX(0);
-  }
-}
 @keyframes dim {
   from {
     opacity: 0;
@@ -797,16 +827,15 @@ body:has(dialog[open]) {
   dialog[open]::backdrop {
     animation: dim 0.18s ease-out;
   }
-  .compare.in-view u {
-    animation: measure 0.65s var(--ease) both;
-  }
-  .compare.in-view div:last-child u {
-    animation-delay: 0.09s;
+}
+@media (max-width: 950px) {
+  .service-options {
+    grid-template-columns: 1fr;
   }
 }
-@media (max-width: 500px) {
-  .compare div {
-    grid-template-columns: 40px 1fr 86px;
+@media (max-width: 900px) {
+  .about-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -817,6 +846,9 @@ body:has(dialog[open]) {
   }
   .hero h1 {
     font-size: clamp(46px, 7vw, 68px);
+  }
+  .hero h1 em {
+    font-size: 0.78em;
   }
   .hero-photo {
     height: 420px;
@@ -847,8 +879,18 @@ body:has(dialog[open]) {
   .top nav a {
     font-size: 0.8rem;
   }
-  .top nav a:last-child {
-    display: none;
+  .top-home {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px 16px;
+    height: auto;
+    padding-block: 14px 4px;
+  }
+  .top-home nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    gap: 16px;
+    flex-wrap: wrap;
   }
   .name {
     font-size: 1.05rem;
@@ -871,6 +913,9 @@ body:has(dialog[open]) {
   }
   .hero h1 {
     font-size: clamp(52px, 11vw, 72px);
+  }
+  .hero h1 em {
+    font-size: clamp(30px, 9.6vw, 55px);
   }
   .hero-photo {
     height: 335px;
@@ -927,8 +972,11 @@ body:has(dialog[open]) {
   .about {
     gap: 24px;
   }
-  .about img {
-    max-height: 330px;
+  .about-photo img {
+    max-height: 430px;
+  }
+  .about-cards {
+    grid-template-columns: 1fr;
   }
   footer {
     padding-top: 46px;
@@ -1104,10 +1152,7 @@ article.feature .evidence {
   font-size: clamp(34px, 5.3vw, 74px);
   letter-spacing: -0.05em;
   line-height: 1.03;
-}
-.case-intro h1 strong {
-  color: #aac7ff;
-  white-space: nowrap;
+  text-wrap: balance;
 }
 .case-intro .case-lead {
   max-width: 60ch;
@@ -1115,6 +1160,22 @@ article.feature .evidence {
   color: #d0dae8;
   font-size: clamp(1rem, 1.6vw, 1.15rem);
   line-height: 1.6;
+}
+.case-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 3vw, 32px);
+  max-width: 65rem;
+  margin: 24px 0 0;
+}
+.case-facts dt {
+  color: #b7d0f4;
+  font-weight: 700;
+}
+.case-facts dd {
+  margin: 6px 0 0;
+  color: #d0dae8;
+  line-height: 1.5;
 }
 .case-overview {
   --case-media-column: 20rem;
@@ -1158,7 +1219,7 @@ article.feature .evidence {
   width: var(--case-tile-width);
   grid-template-columns: minmax(0, 1fr);
 }
-.case-overview:has(.case-media-pair) {
+.case-overview:has(.case-media-pair .evidence) {
   --case-media-column: var(--case-evidence-width);
 }
 .case-overview > .case-media-pair {
@@ -1188,32 +1249,13 @@ article.feature .evidence {
   color: #c3d8fb;
   font-size: 0.85rem;
 }
-.case-summary .numbers,
-.case-summary .compare {
+.case-summary .numbers {
   margin-block: 18px 12px;
 }
-.case-brief {
-  display: grid;
-  gap: 8px;
-  margin: 16px 0;
-}
-.case-brief > div {
-  display: grid;
-  grid-template-columns: 7rem minmax(0, 1fr);
-  gap: 8px;
-}
-.case-brief dt,
 .case-quick-title {
   color: #b7d0f4;
   font-size: 0.78rem;
   font-weight: 700;
-}
-.case-brief dd {
-  margin: 0;
-  line-height: 1.5;
-}
-.case-brief dt {
-  padding-top: 0.25em;
 }
 .case-quick-title {
   margin: 17px 0 5px;
@@ -1292,8 +1334,10 @@ article.feature .evidence {
       "story";
     grid-template-columns: minmax(0, 1fr);
   }
-  .case-brief > div {
-    grid-template-columns: 6rem minmax(0, 1fr);
+}
+@media (max-width: 600px) {
+  .case-facts {
+    grid-template-columns: 1fr;
   }
 }
 .case-end {
