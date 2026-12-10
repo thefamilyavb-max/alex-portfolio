@@ -304,18 +304,27 @@ footer h2 {
   padding: 5px 10px;
   font-size: 0.72rem;
 }
+/* Общая кнопка воспроизведения для обложек роликов. */
 .play {
   position: absolute;
   inset: 0;
   margin: auto;
-  width: 44px;
-  height: 44px;
+  width: clamp(44px, 4vw, 54px);
+  aspect-ratio: 1;
   display: grid;
-  place-content: center;
-  background: #fff;
-  color: var(--blue);
+  place-items: center;
+  background: var(--blue);
+  color: white;
   border-radius: 50%;
-  font-size: 16px;
+  pointer-events: none;
+}
+.play::before {
+  content: "";
+  width: 14px;
+  height: 16px;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  transform: translateX(1px);
 }
 .case-section {
   background: #111c2c;
@@ -682,9 +691,13 @@ dialog::backdrop {
     transform 0.22s var(--ease),
     background 0.22s var(--ease);
 }
-.tile:is(:hover, :focus-visible) .play {
+.tile:focus-visible .play {
   transform: scale(1.1);
-  background: #d4e5ff;
+}
+@media (hover: hover) {
+  .tile:hover .play {
+    transform: scale(1.1);
+  }
 }
 .btn:hover {
   transform: translateY(-2px);
@@ -990,21 +1003,6 @@ article.feature .evidence {
   margin-bottom: 6px;
   line-height: 1.05;
 }
-.hover-action {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: #d5e4ff;
-  color: #132749;
-  font-size: 1rem;
-  pointer-events: none;
-}
 @media (hover: hover) and (pointer: fine) {
   article.feature:hover {
     border-color: #7697c7;
@@ -1015,11 +1013,6 @@ article.feature .evidence {
   }
   .case-link span {
     transition: transform 0.18s;
-  }
-  .evidence .tile:hover .hover-action {
-    top: var(--my, 50%);
-    left: var(--mx, 50%);
-    background: #aecbff;
   }
 }
 .type-cover {

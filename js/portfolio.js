@@ -266,7 +266,11 @@ function tile(item) {
   img.alt = item.title;
   img.loading = "lazy";
   frame.append(img);
-  if (item.video) frame.append(el("span", "play", "▶"));
+  if (item.video) {
+    const play = el("span", "play");
+    play.setAttribute("aria-hidden", "true");
+    frame.append(play);
+  }
   frame.append(el("span", "tag", item.tag));
   button.append(frame);
   button.onclick = () => playInCard(button, item);
@@ -322,8 +326,7 @@ if (filters)
   }
 if (filters) select("Reels");
 
-// Открытие медиа в кейсах и положение кнопки под указателем мыши.
-const finePointer = matchMedia("(hover:hover) and (pointer:fine)");
+// В кейсах видео запускается в карточке, а скриншот открывается по нажатию.
 for (const button of document.querySelectorAll(".evidence .tile")) {
   // Видео берём из data-video, обложку или скриншот — из src изображения.
   const cover = button.querySelector("img");
@@ -332,19 +335,6 @@ for (const button of document.querySelectorAll(".evidence .tile")) {
     if (button.dataset.video) playInCard(button, { ...item, video: button.dataset.video });
     else openItem({ ...item, images: [cover.src] });
   };
-  const frame = button.querySelector(".frame");
-  frame.addEventListener("pointermove", (e) => {
-    if (!finePointer.matches || reduceMotion.matches) return;
-    const r = frame.getBoundingClientRect();
-    frame.style.setProperty(
-      "--mx",
-      Math.max(25, Math.min(r.width - 25, e.clientX - r.left)) + "px",
-    );
-    frame.style.setProperty(
-      "--my",
-      Math.max(25, Math.min(r.height - 25, e.clientY - r.top)) + "px",
-    );
-  });
 }
 
 // Запоминаем место раскрытия и возвращаем к нему после сворачивания списка.
