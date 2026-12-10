@@ -231,20 +231,6 @@ em {
 .hero .actions .soft:hover {
   background: #dce7fa;
 }
-.hero-proof {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 22px;
-  margin: 20px 0 0;
-  padding: 0;
-  list-style: none;
-  font-size: 0.82rem;
-  line-height: 1.4;
-}
-.hero-proof span {
-  display: block;
-  color: #4d5766;
-}
 .section,
 
 /* Раздел кейсов, показатели и шкала до и после. */
@@ -664,7 +650,7 @@ dialog::backdrop {
 /* Форматы услуг: у каждого свой пример работы. */
 .service-options {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
   margin-top: 32px;
 }
@@ -677,9 +663,6 @@ dialog::backdrop {
   border-radius: 12px;
 }
 .service-options article:nth-child(2) {
-  background: #ece9e1;
-}
-.service-options article:nth-child(3) {
   background: #e9ede7;
 }
 .service-options h3,
@@ -697,9 +680,12 @@ dialog::backdrop {
   line-height: 1.55;
   max-width: 57ch;
 }
-.service-options a {
+.service-options .actions {
+  display: grid;
+  gap: 10px;
   margin-top: auto;
-  padding-top: 12px;
+}
+.service-options a {
   color: var(--blue);
 }
 
@@ -855,11 +841,6 @@ body:has(dialog[open]) {
   }
   dialog[open]::backdrop {
     animation: dim 0.18s ease-out;
-  }
-}
-@media (max-width: 950px) {
-  .service-options {
-    grid-template-columns: 1fr;
   }
 }
 @media (max-width: 900px) {
