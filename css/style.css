@@ -536,19 +536,6 @@ summary {
 .about-card p {
   margin: 0;
 }
-.about-quote {
-  grid-column: 1 / -1;
-  margin: 0;
-  padding: clamp(24px, 4vw, 46px);
-  border-radius: 12px;
-  background: var(--dark);
-  color: white;
-  font-family: var(--serif);
-  font-size: clamp(28px, 3.4vw, 50px);
-  line-height: 1.08;
-  letter-spacing: -0.04em;
-  text-wrap: balance;
-}
 .works-more {
   display: inline-flex;
   margin-top: 24px;
@@ -1303,7 +1290,7 @@ article.feature .evidence {
   margin: 0;
   padding-inline-start: 1.2em;
 }
-.case-story ul li + li {
+.case-story ul:not(.case-examples) li + li {
   margin-top: 8px;
 }
 .case-story li::marker {
@@ -1312,18 +1299,25 @@ article.feature .evidence {
 .case-story .case-examples {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 16px;
-  margin-top: 16px;
+  gap: 10px;
+  margin-top: 20px;
   padding: 0;
   list-style: none;
 }
-.case-examples li + li {
-  margin-top: 0;
+.case-examples .btn {
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 15px;
+  border: 1px solid #4b6286;
+  background: #1c304c;
+  color: #e4eeff;
+  font-size: 0.875rem;
+  line-height: 1.25;
+  white-space: nowrap;
 }
-.case-examples a {
-  color: #c3d8fb;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.case-examples .btn:is(:hover, :focus-visible) {
+  border-color: #89a8d7;
+  background: #28446a;
 }
 @media (max-width: 760px), (max-height: 820px) {
   .case-overview > .case-media {
