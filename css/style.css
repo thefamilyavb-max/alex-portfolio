@@ -127,15 +127,15 @@ summary:focus-visible {
 .hero-photo {
   position: relative;
   height: clamp(440px, 38vw, 535px);
-  background: #4983c5;
-  border-radius: 5px;
+  background: #aaa5a2;
+  border-radius: 6px;
   isolation: isolate;
   overflow: hidden;
 }
 .hero-photo > img {
   height: 100%;
   object-fit: cover;
-  object-position: 50% 58%;
+  object-position: center top;
 }
 
 small {
@@ -909,10 +909,10 @@ body:has(dialog[open]) {
     font-size: clamp(30px, 9.6vw, 55px);
   }
   .hero-photo {
-    height: 335px;
-  }
-  .hero-photo > img {
-    object-position: 50% 62%;
+    justify-self: center;
+    width: min(100%, 384px);
+    height: auto;
+    aspect-ratio: 4 / 5;
   }
   .eyebrow {
     font-size: 0.68rem;
