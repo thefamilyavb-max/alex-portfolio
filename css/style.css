@@ -1054,6 +1054,9 @@ article.feature .evidence {
   font-size: 0.77rem;
   line-height: 1.35;
 }
+.feature .numbers-wide div {
+  flex-basis: 114px;
+}
 .feature .numbers b {
   font-size: clamp(19px, 2vw, 32px);
   color: #e7f0ff;
