@@ -744,11 +744,30 @@ dialog::backdrop {
   margin-top: 8px;
 }
 .project-questions summary {
-  padding: 16px 0;
+  position: relative;
+  padding: 16px 30px 16px 0;
   color: var(--ink);
+  cursor: pointer;
   line-height: 1.4;
+  list-style: none;
 }
-.project-questions summary::marker,
+.project-questions summary::-webkit-details-marker {
+  display: none;
+}
+.project-questions summary::after {
+  position: absolute;
+  top: 50%;
+  right: 3px;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--blue);
+  border-bottom: 2px solid var(--blue);
+  content: "";
+  transform: translateY(-65%) rotate(45deg);
+}
+.project-questions details[open] summary::after {
+  transform: translateY(-35%) rotate(225deg);
+}
 .project-questions a {
   color: var(--blue);
 }
