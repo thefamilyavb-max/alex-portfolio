@@ -45,7 +45,7 @@ const reels = [
   {
     brand: "Smoking Shop",
     title: "Разговор в магазине",
-    tag: "Разговорный",
+    tag: "Экспертный",
     video: "media/smoke.mp4",
     poster: "media/smoke.jpg",
   },
