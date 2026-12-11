@@ -104,6 +104,13 @@ const collections = {
       poster: "media/china-tour-march-2026/cover.jpg",
       href: "lead-magnets/china-tour-march-2026.html",
     },
+    {
+      brand: "ELMNT Logistic",
+      title: "Белая логистика из Китая. 2026",
+      tag: "PDF · 11 страниц",
+      poster: "media/cargo-2026/cover.jpg",
+      href: "lead-magnets/cargo-2026.html",
+    },
   ],
 };
 
