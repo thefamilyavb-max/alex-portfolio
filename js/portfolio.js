@@ -96,6 +96,15 @@ const collections = {
       "3 сторис",
     ),
   ],
+  "Лид-магниты": [
+    {
+      brand: "MADE IN Club",
+      title: "Бизнес-миссия в Китай. Март 2026",
+      tag: "PDF · 9 страниц",
+      poster: "media/china-tour-march-2026/cover.jpg",
+      href: "lead-magnets/china-tour-march-2026.html",
+    },
+  ],
 };
 
 // Создание элементов интерфейса с классом и текстовой подписью.
@@ -303,6 +312,27 @@ function seriesTile(item, stories) {
   return button;
 }
 
+// Карточка ведёт к постраничному просмотру документа.
+function documentTile(item) {
+  const link = el("a", "series-tile document-tile");
+  link.href = item.href;
+  const head = el("span", "series-head");
+  head.append(el("span", "", item.brand), el("span", "", item.tag));
+  const preview = el("span", "document-preview");
+  const cover = el("img");
+  cover.src = item.poster;
+  cover.alt = "";
+  cover.loading = "lazy";
+  preview.append(cover);
+  link.append(
+    head,
+    preview,
+    el("span", "series-title", item.title),
+    el("span", "series-open", "Посмотреть на сайте →"),
+  );
+  return link;
+}
+
 // Фильтры форматов на главной странице.
 const filters = document.querySelector("#filters");
 function select(format) {
@@ -312,9 +342,10 @@ function select(format) {
   const gallery = document.querySelector("#gallery");
   gallery.classList.toggle("series-grid", format !== "Reels");
   gallery.replaceChildren(
-    ...collections[format].map((it) =>
-      format === "Reels" ? tile(it) : seriesTile(it, format === "Сторис"),
-    ),
+    ...collections[format].map((it) => {
+      if (it.href) return documentTile(it);
+      return format === "Reels" ? tile(it) : seriesTile(it, format === "Сторис");
+    }),
   );
 }
 if (filters)
@@ -325,7 +356,10 @@ if (filters)
     button.onclick = () => select(format);
     filters.append(button);
   }
-if (filters) select("Reels");
+if (filters) {
+  const requestedFormat = new URLSearchParams(location.search).get("format");
+  select(requestedFormat === "lead-magnets" ? "Лид-магниты" : "Reels");
+}
 
 // В кейсах видео запускается в карточке, а скриншот открывается по нажатию.
 for (const button of document.querySelectorAll(".evidence .tile")) {

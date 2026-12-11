@@ -1960,6 +1960,64 @@ article.feature .evidence {
   align-items: center;
   gap: 8px;
 }
+
+/* Обложка лид-магнита и постраничный просмотр PDF. */
+.document-preview {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  place-items: center;
+  aspect-ratio: 1.3;
+  padding: 12px;
+  overflow: hidden;
+  border-radius: 7px;
+  background: #e8eef9;
+}
+.document-preview img {
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  border-radius: 3px;
+}
+.document-tile:hover {
+  text-decoration: none;
+}
+.document-tile:hover .series-open {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.document-header .btn {
+  align-items: center;
+  gap: 6px;
+}
+.document-help {
+  margin: 14px 0 18px;
+  color: #414b60;
+  line-height: 1.5;
+}
+.document-pages {
+  display: grid;
+  gap: clamp(16px, 3vw, 30px);
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.document-pages figure {
+  margin: 0;
+}
+.document-pages img {
+  height: auto;
+  border-radius: 8px;
+  outline: 1px solid #ccd4e4;
+  outline-offset: -1px;
+  background: white;
+}
+.document-pages figcaption {
+  margin-top: 8px;
+  color: #414b60;
+  font-size: 0.9rem;
+  text-align: center;
+}
 @media (max-width: 680px) {
   .articles-grid {
     grid-template-columns: 1fr;
