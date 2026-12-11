@@ -98,7 +98,7 @@ const collections = {
   ],
   "Лид-магниты": [
     {
-      brand: "MADE IN Club",
+      brand: "facture.textile",
       title: "Бизнес-миссия в Китай. Март 2026",
       tag: "PDF · 9 страниц",
       poster: "media/china-tour-march-2026/cover.jpg",
