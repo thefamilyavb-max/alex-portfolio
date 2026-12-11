@@ -449,6 +449,37 @@ footer p:not(.eyebrow) {
   letter-spacing: -0.055em;
   margin-bottom: 3px;
 }
+.amur-range {
+  display: grid;
+  gap: 12px;
+  margin: 20px 0 10px;
+}
+.amur-range div {
+  display: grid;
+  grid-template-columns: clamp(40px, 5vw, 50px) minmax(0, 1fr) clamp(68px, 8vw, 98px);
+  align-items: center;
+  gap: 10px;
+  font-size: 0.88rem;
+}
+.amur-range b {
+  text-align: right;
+}
+.amur-range i,
+.amur-range u {
+  display: block;
+  height: 8px;
+  border-radius: 8px;
+}
+.amur-range i {
+  background: #323e53;
+}
+.amur-range u {
+  background: #a9c8ff;
+}
+.amur-range div:first-child u {
+  width: 3%;
+  background: #9ea4ac;
+}
 .more:not([open]) {
   padding-top: 15px;
   margin-top: 20px;
