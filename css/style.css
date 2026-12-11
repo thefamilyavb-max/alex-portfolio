@@ -87,7 +87,6 @@ summary:focus-visible {
 .bar,
 .footline,
 .filters,
-.numbers,
 .top nav {
   display: flex;
   align-items: center;
@@ -434,20 +433,47 @@ footer p:not(.eyebrow) {
   line-height: 1.45;
 }
 .numbers {
-  gap: 24px;
-  margin: 22px 0;
-  align-items: start;
+  display: flex;
   flex-wrap: wrap;
+  gap: 8px;
+  margin: 22px 0;
 }
-.numbers div {
-  font-size: 0.82rem;
-  max-width: 180px;
+.numbers > div {
+  container-type: inline-size;
+  flex: 1 1 6rem;
+  min-width: 0;
+  min-height: 94px;
+  padding: 20px clamp(9px, 1vw, 16px) 16px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background:
+    linear-gradient(150deg, #152238, #111b2b) padding-box,
+    linear-gradient(165deg, #71829e, #34435b 80%) border-box;
+}
+.numbers-wide > div {
+  flex-basis: 6.625rem;
 }
 .numbers b {
   display: block;
-  font-size: clamp(24px, 2.5vw, 36px);
-  letter-spacing: -0.055em;
-  margin-bottom: 3px;
+  margin-bottom: 7px;
+  color: #f7f9ff;
+  font-size: clamp(1.1875rem, 29cqi, 2.125rem);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+.numbers-wide b {
+  font-size: clamp(1.25rem, 25.5cqi, 2.125rem);
+}
+.numbers span {
+  display: block;
+  color: #dce5f5;
+  font-size: clamp(0.625rem, 11.8cqi, 0.6875rem);
+  letter-spacing: 0.035em;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
 }
 .view-range {
   display: grid;
@@ -847,13 +873,6 @@ dialog::backdrop {
 .case-copy h3 {
   text-wrap: balance;
 }
-.numbers {
-  padding-block: 14px;
-}
-.numbers b {
-  color: #ccdeff;
-  font-variant-numeric: tabular-nums;
-}
 summary::marker {
   color: #abc8fa;
 }
@@ -932,9 +951,6 @@ body:has(dialog[open]) {
     --case-grid-gap: 25px;
   }
   .gallery {
-    gap: 12px;
-  }
-  .case-copy .numbers {
     gap: 12px;
   }
   .top nav {
@@ -1118,36 +1134,6 @@ article.feature .evidence {
 .case-copy h3 a {
   position: relative;
   z-index: 2;
-}
-.feature .numbers {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: stretch;
-  border: 0;
-  padding: 0;
-}
-.feature .numbers div {
-  flex: 1 1 88px;
-  min-width: 0;
-  max-width: none;
-  padding: 14px 12px;
-  background: #101c2d;
-  border: 1px solid #364762;
-  border-radius: 9px;
-  font-size: 0.77rem;
-  line-height: 1.35;
-}
-.feature .numbers-wide div {
-  flex-basis: 114px;
-}
-.feature .numbers b {
-  font-size: clamp(19px, 2vw, 32px);
-  color: #e7f0ff;
-  white-space: nowrap;
-  letter-spacing: -0.045em;
-  margin-bottom: 6px;
-  line-height: 1.05;
 }
 @media (hover: hover) and (pointer: fine) {
   article.feature:hover {
@@ -1542,9 +1528,6 @@ article.feature .evidence {
   }
   .type-cover {
     min-height: 200px;
-  }
-  .feature .numbers b {
-    font-size: 22px;
   }
   .case-end {
     display: grid;
