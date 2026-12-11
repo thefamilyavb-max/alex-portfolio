@@ -649,8 +649,12 @@ footer .actions {
 }
 .footline {
   justify-content: space-between;
+  gap: 12px;
   padding-top: 18px;
   font-size: 0.85rem;
+}
+.footline a {
+  white-space: nowrap;
 }
 .skip {
   position: absolute;
