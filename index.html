@@ -19,11 +19,11 @@
     <meta name="twitter:card" content="summary_large_image" />
 
     <!-- Общее оформление главной и страниц кейсов. -->
-    <link rel="stylesheet" href="css/style.css?v=works-button" />
+    <link rel="stylesheet" href="css/style.css?v=work-paths" />
 
     <!-- Сначала загружается список слайдов, затем код галереи. -->
     <script defer src="js/albums.js"></script>
-    <script defer src="js/portfolio.js?v=reels-labels"></script>
+    <script defer src="js/portfolio.js?v=work-paths"></script>
   </head>
   <body id="top">
     <a class="skip" href="#cases">К кейсам</a>
@@ -81,35 +81,171 @@
         </div>
       </section>
 
-      <!-- Два формата работы с переходами к соответствующим кейсам. -->
-      <section id="services" class="wrap section services">
-        <h2>Как я могу <em>подключиться</em></h2>
-        <div class="service-options">
-          <article>
-            <h3>Ведение соцсетей</h3>
-            <p>
-              Когда публикации выходят рывками, а общей системы нет. Я разбираю
-              продукт и аудиторию, собираю контентные направления, организую
-              производство, выпускаю материалы и смотрю по цифрам, какие темы
-              стоит развивать дальше.
+      <!-- Два простых сценария работы: Reels или регулярное SMM-ведение. -->
+      <section id="services" class="wrap section work-paths" aria-labelledby="work-paths-title">
+        <div class="work-paths-heading">
+          <div>
+            <p class="eyebrow"><i></i>Форматы работы</p>
+            <h2 id="work-paths-title">Как будем <em>работать</em></h2>
+          </div>
+          <p class="work-paths-intro">
+            Выберите, что вам нужно: готовая серия Reels или регулярное ведение соцсетей.
+          </p>
+        </div>
+
+        <div class="work-paths-tabs" role="tablist" aria-label="Выберите формат работы">
+          <button
+            class="work-path-tab is-active"
+            id="work-tab-reels"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="work-panel-reels"
+            data-work-tab="reels"
+          >
+            <span aria-hidden="true">01</span>
+            Серия Reels
+          </button>
+          <button
+            class="work-path-tab"
+            id="work-tab-smm"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="work-panel-smm"
+            data-work-tab="smm"
+            tabindex="-1"
+          >
+            <span aria-hidden="true">02</span>
+            SMM-ведение
+          </button>
+        </div>
+
+        <div
+          class="work-path-panel work-path-panel--reels is-active"
+          id="work-panel-reels"
+          role="tabpanel"
+          tabindex="0"
+          aria-labelledby="work-tab-reels"
+          data-work-panel="reels"
+        >
+          <div class="work-path-summary">
+            <p class="work-path-kicker">Reels-продюсирование — это просто:</p>
+            <h3>Вы рассказываете о продукте. Я превращаю это в готовую серию видео.</h3>
+            <p class="work-path-note">
+              Без необходимости самому придумывать темы, искать команду и собирать съёмку по частям.
             </p>
-            <div class="actions">
-              <a class="simple" href="#clean-clinic">Clean Clinic · запуск с нуля →</a>
-              <a class="simple" href="#bronoskins">BRONOSKINS · комплексное ведение →</a>
+
+            <div class="work-path-result">
+              <div>
+                <span>От вас</span>
+                <p>Созвон, согласование тем и участие в съёмке — если вы нужны в кадре.</p>
+              </div>
+              <div>
+                <span>На выходе</span>
+                <p>Готовая серия Reels и рекомендации по публикации.</p>
+              </div>
             </div>
-          </article>
-          <article>
-            <h3>Продюсирование Reels</h3>
-            <p>
-              Когда нужна отдельная серия под запуск, продукт или экспертное направление.
-              Беру на себя темы, сценарии, организацию съёмки и монтаж. Могу работать
-              со своей командой или вашими подрядчиками.
+
+            <a class="btn solid work-path-cta" href="https://t.me/mr_burdeinyi">
+              Обсудить Reels<span class="link-arrow" aria-hidden="true"></span>
+            </a>
+          </div>
+
+          <ol class="work-path-steps" role="list">
+            <li>
+              <span class="work-path-number" aria-hidden="true">01</span>
+              <div>
+                <h4>Разбираемся в продукте</h4>
+                <p>На созвоне вы рассказываете о продукте, клиентах и задаче. Я собираю факты, истории и частые вопросы.</p>
+              </div>
+            </li>
+            <li>
+              <span class="work-path-number" aria-hidden="true">02</span>
+              <div>
+                <h4>Согласовываем темы</h4>
+                <p>Я предлагаю идеи и сценарии. Вы отмечаете, что подходит, и проверяете важные факты.</p>
+              </div>
+            </li>
+            <li>
+              <span class="work-path-number" aria-hidden="true">03</span>
+              <div>
+                <h4>Проводим съёмку</h4>
+                <p>Организую оператора, локацию и реквизит. На площадке слежу, чтобы мы сняли всё по плану.</p>
+              </div>
+            </li>
+            <li>
+              <span class="work-path-number" aria-hidden="true">04</span>
+              <div>
+                <h4>Отдаю готовые ролики</h4>
+                <p>Монтаж, согласованные правки и готовые файлы. После публикации смотрим, какие темы стоит продолжать.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div
+          class="work-path-panel work-path-panel--smm"
+          id="work-panel-smm"
+          role="tabpanel"
+          tabindex="0"
+          aria-labelledby="work-tab-smm"
+          data-work-panel="smm"
+          hidden
+        >
+          <div class="work-path-summary">
+            <p class="work-path-kicker">SMM-ведение — это просто:</p>
+            <h3>Я беру соцсети в постоянную работу: планирую, выпускаю и корректирую контент.</h3>
+            <p class="work-path-note">
+              У вас появляется понятный процесс вместо публикаций от случая к случаю.
             </p>
-            <div class="actions">
-              <a class="simple" href="#qianlu">QIANLU · смена формата →</a>
-              <a class="simple" href="#amurmotors">AmurMotors · серия автообзоров →</a>
+
+            <div class="work-path-result">
+              <div>
+                <span>От вас</span>
+                <p>Фактура о продукте, доступы и своевременное согласование важных материалов.</p>
+              </div>
+              <div>
+                <span>На выходе</span>
+                <p>Регулярный контент, единая логика и понятный отчёт по работе.</p>
+              </div>
             </div>
-          </article>
+
+            <a class="btn solid work-path-cta" href="https://t.me/mr_burdeinyi">
+              Обсудить SMM<span class="link-arrow" aria-hidden="true"></span>
+            </a>
+          </div>
+
+          <ol class="work-path-steps" role="list">
+            <li>
+              <span class="work-path-number" aria-hidden="true">01</span>
+              <div>
+                <h4>Разбираюсь в бизнесе</h4>
+                <p>Изучаю продукт, текущие соцсети, вопросы клиентов и то, как работают конкуренты.</p>
+              </div>
+            </li>
+            <li>
+              <span class="work-path-number" aria-hidden="true">02</span>
+              <div>
+                <h4>Собираю план</h4>
+                <p>Определяем, кому говорим, какие темы раскрываем и что человек должен сделать после просмотра.</p>
+              </div>
+            </li>
+            <li>
+              <span class="work-path-number" aria-hidden="true">03</span>
+              <div>
+                <h4>Организую выпуск</h4>
+                <p>Сценарии, Reels, посты, Stories и работа с исполнителями складываются в общий график.</p>
+              </div>
+            </li>
+            <li>
+              <span class="work-path-number" aria-hidden="true">04</span>
+              <div>
+                <h4>Смотрю, что работает</h4>
+                <p>Разбираю цифры: сильные темы продолжаем, слабые меняем. Вы получаете понятный отчёт.</p>
+              </div>
+            </li>
+          </ol>
         </div>
       </section>
 

@@ -373,3 +373,37 @@ function restoreCase() {
 }
 restoreCase();
 window.addEventListener("hashchange", restoreCase);
+
+// Переключение между двумя понятными сценариями работы: Reels и SMM.
+const workPathTabs = [...document.querySelectorAll("[data-work-tab]")];
+const workPathPanels = [...document.querySelectorAll("[data-work-panel]")];
+
+function selectWorkPath(name, moveFocus = false) {
+  for (const tab of workPathTabs) {
+    const active = tab.dataset.workTab === name;
+    tab.classList.toggle("is-active", active);
+    tab.setAttribute("aria-selected", String(active));
+    tab.tabIndex = active ? 0 : -1;
+    if (active && moveFocus) tab.focus({ preventScroll: true });
+  }
+
+  for (const panel of workPathPanels) {
+    const active = panel.dataset.workPanel === name;
+    panel.classList.toggle("is-active", active);
+    panel.hidden = !active;
+  }
+}
+
+for (const [index, tab] of workPathTabs.entries()) {
+  tab.addEventListener("click", () => selectWorkPath(tab.dataset.workTab));
+  tab.addEventListener("keydown", (event) => {
+    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+    event.preventDefault();
+    let nextIndex = index;
+    if (event.key === "ArrowLeft") nextIndex = (index - 1 + workPathTabs.length) % workPathTabs.length;
+    if (event.key === "ArrowRight") nextIndex = (index + 1) % workPathTabs.length;
+    if (event.key === "Home") nextIndex = 0;
+    if (event.key === "End") nextIndex = workPathTabs.length - 1;
+    selectWorkPath(workPathTabs[nextIndex].dataset.workTab, true);
+  });
+}
