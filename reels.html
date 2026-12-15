@@ -14,7 +14,7 @@
     <meta property="og:image" content="https://thefamilyavb-max.github.io/alex-portfolio/media/alex.jpg" />
     <link rel="icon" href="data:," />
     <link rel="stylesheet" href="css/style.css?v=reels-cover" />
-    <link rel="stylesheet" href="css/reels.css" />
+    <link rel="stylesheet" href="css/reels.css?v=disk" />
     <script defer src="js/albums.js"></script>
     <script defer src="js/portfolio.js?v=showcase"></script>
     <script defer src="js/reel-player.js?v=showcase"></script>
@@ -27,21 +27,30 @@
     <main>
       <div class="reels-heading">
         <h1>Примеры <em>Reels</em></h1>
-        <div class="source-switch" role="group" aria-label="Выберите плеер для клипов" data-player-picker>
-          <button type="button" data-network="vk" aria-controls="linked-reels" aria-pressed="true">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <rect fill="#07f" width="24" height="24" rx="7"/>
-              <path fill="white" d="M3.3 7h3.1c.15 4.7 2.2 6.7 3.85 7.1V7h2.9v4.05c1.6-.17 3.28-2.02 3.83-4.05h2.96a7.9 7.9 0 0 1-3.52 5.12 8.15 8.15 0 0 1 4.13 5.36h-3.17c-.65-1.96-2.05-3.43-4.23-3.64v3.64h-.35C6.93 17.48 3.58 13.51 3.3 7Z"/>
+        <div class="reels-actions">
+          <div class="source-switch" role="group" aria-label="Выберите плеер для клипов" data-player-picker>
+            <button type="button" data-network="vk" aria-controls="linked-reels" aria-pressed="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect fill="#07f" width="24" height="24" rx="7"/>
+                <path fill="white" d="M3.3 7h3.1c.15 4.7 2.2 6.7 3.85 7.1V7h2.9v4.05c1.6-.17 3.28-2.02 3.83-4.05h2.96a7.9 7.9 0 0 1-3.52 5.12 8.15 8.15 0 0 1 4.13 5.36h-3.17c-.65-1.96-2.05-3.43-4.23-3.64v3.64h-.35C6.93 17.48 3.58 13.51 3.3 7Z"/>
+              </svg>
+              <span>VK<span class="vk-suffix"> Клипы</span></span>
+            </button>
+            <button type="button" data-network="youtube" aria-controls="linked-reels" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect fill="#f03" y="3.5" width="24" height="17" rx="5"/>
+                <path fill="white" d="M9.6 8.2v7.6L16 12Z"/>
+              </svg>
+              YouTube
+            </button>
+          </div>
+          <a class="reels-disk" href="https://disk.yandex.ru/d/BodDf6UYMsStbA" target="_blank" rel="noopener"
+             aria-label="Ещё работы на Яндекс Диске" title="Больше Reels и дизайна на Яндекс Диске">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M7 19a5.5 5.5 0 0 1-.7-10.95A7 7 0 0 1 19.65 11 4.1 4.1 0 0 1 19 19Z"/>
             </svg>
-            VK Клипы
-          </button>
-          <button type="button" data-network="youtube" aria-controls="linked-reels" aria-pressed="false">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <rect fill="#f03" y="3.5" width="24" height="17" rx="5"/>
-              <path fill="white" d="M9.6 8.2v7.6L16 12Z"/>
-            </svg>
-            YouTube
-          </button>
+            Ещё работы<span class="link-arrow" aria-hidden="true"></span>
+          </a>
         </div>
       </div>
       <div class="gallery" id="gallery">
