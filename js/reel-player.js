@@ -153,7 +153,7 @@
     if (source === "vk") {
       const [owner, id] = clip.vk.split("_");
       frame.src = "https://vkvideo.ru/video_ext.php?oid=" + owner +
-        "&id=" + id + "&hd=2&autoplay=1&loop=0&js_api=1";
+        "&id=" + id + "&hd=2&autoplay=0&muted=0&loop=0&js_api=1";
     } else {
       const params = new URLSearchParams({ autoplay: 1, playsinline: 1, enablejsapi: 1, rel: 0 });
       if (resumeAt > 0) params.set("start", Math.floor(resumeAt));
@@ -200,10 +200,17 @@
       // Клипы VK присылают looped даже при loop=0. SDK не передаёт это событие.
       const origin = new URL(frame.src).origin;
       const send = method => frame.contentWindow?.postMessage({ method }, origin);
+      let initialized = false;
       function receive(event) {
         if (!active() || event.origin !== origin || event.source !== frame.contentWindow) return;
         const type = event.data?.event;
-        if (type === "inited" || type === "started") status();
+        // Автозапуск VK отключает звук. Запускаем готовый плеер один раз после выбора ролика.
+        if (type === "inited" && !initialized) {
+          initialized = true;
+          send("unmute");
+          send("play");
+        }
+        if (type === "started" || type === "resumed") status();
         if (type === "error") failed();
         if (type === "ended" || type === "looped") {
           if (number + 1 < clips.length) advance();
