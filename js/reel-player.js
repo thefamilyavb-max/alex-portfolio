@@ -16,6 +16,61 @@
       poster: "media/reel-expert.jpg", tag: "Экспертный",
       title: "Экспертный ролик на выезде",
     },
+    {
+      vk: "-222835803_456239164", youtube: "Sdo0oZwiPhE",
+      poster: "media/reel-auto.jpg", tag: "Экспертный",
+      title: "Работа с отделкой салона автомобиля",
+    },
+    {
+      vk: "-222835803_456239173", youtube: "i05VSf8ZiIE",
+      poster: "media/reel-workshop.jpg", tag: "Сюжетный",
+      title: "Мастер за работой",
+    },
+    {
+      vk: "-222835803_456239165", youtube: "ZQvpGyWJY9s",
+      poster: "media/reel-counter.jpg", tag: "Сюжетный",
+      title: "Сцена у стойки",
+    },
+    {
+      vk: "-222835803_456239176", youtube: "Lfl4CRr5_sU",
+      poster: "media/reel-gothic.jpg", tag: "Тренд",
+      title: "Образ в чёрном",
+    },
+    {
+      vk: "-222835803_456239174", youtube: "IqooYucbEVY",
+      poster: "media/reel-shoes.jpg", tag: "Рекламный",
+      title: "Магазин кроссовок",
+    },
+    {
+      vk: "-222835803_456239172", youtube: "CVDtL2S4qRs",
+      poster: "media/reel-game.jpg", tag: "Тренд",
+      title: "Ролик в стиле видеоигры",
+    },
+    {
+      vk: "-222835803_456239175", youtube: "TIruzdlisPg",
+      poster: "media/reel-sign.jpg", tag: "Тренд",
+      title: "Девушка с плакатом",
+    },
+    {
+      vk: "-222835803_456239167", youtube: "Vz4F0EnuWig",
+      poster: "media/reel-helmet.jpg", tag: "Рекламный",
+      title: "Девушка в шлеме",
+    },
+    {
+      vk: "-222835803_456239169", youtube: "yXlY_d0rjPE",
+      poster: "media/reel-birthday.jpg", tag: "Репортаж",
+      title: "День рождения",
+    },
+    {
+      vk: "-222835803_456239163", youtube: "pfTG1J4jNTU",
+      poster: "media/reel-outdoor.jpg", tag: "Репортаж",
+      title: "Выступление на открытой площадке",
+    },
+    {
+      vk: "-222835803_456239170", youtube: "XIP5I1F2CQQ",
+      poster: "media/reel-stage.jpg", tag: "Репортаж",
+      title: "Ведущий с микрофоном",
+    },
   ];
   const names = { vk: "VK", youtube: "YouTube" };
   const switches = extraReelsCard.querySelectorAll("[data-network]");
