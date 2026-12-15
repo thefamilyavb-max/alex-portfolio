@@ -312,16 +312,12 @@ footer h2 {
   font-size: 15.6cqi;
   line-height: 0.98;
   letter-spacing: -0.055em;
-  margin: 0;
+  margin: 0 0 auto;
 }
 #more-reels em {
   display: block;
   color: #d7e5ff;
   font-size: 1.65em;
-}
-#more-reels p {
-  margin: auto 0 5cqi;
-  font-size: clamp(0.75rem, 6.6cqi, 1rem);
 }
 #more-reels button {
   font-family: inherit;
