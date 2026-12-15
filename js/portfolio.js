@@ -49,6 +49,27 @@ const reels = [
     video: "media/smoke.mp4",
     poster: "media/smoke.jpg",
   },
+  {
+    brand: "AI-аватар",
+    title: "Какие машины выбирают знаменитости",
+    tag: "AI-аватар",
+    video: "media/ai-avatar-cars.mp4",
+    poster: "media/ai-avatar-cars.jpg",
+  },
+  {
+    brand: "AI-аватар",
+    title: "Как цвет автомобиля влияет на видимость на дороге",
+    tag: "AI-аватар",
+    video: "media/ai-avatar-color.mp4",
+    poster: "media/ai-avatar-color.jpg",
+  },
+  {
+    brand: "AI-ролик",
+    title: "История о покупке автомобиля",
+    tag: "AI-ролик",
+    video: "media/ai-story.mp4",
+    poster: "media/ai-story.jpg",
+  },
 ];
 
 // Карточка серии использует первый слайд как обложку.
