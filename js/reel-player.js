@@ -20,7 +20,7 @@
   const names = { vk: "VK", youtube: "YouTube" };
   const switches = extraReelsCard.querySelectorAll("[data-network]");
 
-  // Пока зритель не выбрал площадку, страница не обращается к её серверам.
+  // Загружаем плеер только после нажатия на обложку ролика.
   let youtubeReady;
   function loadYouTube() {
     if (window.YT?.Player) return Promise.resolve();
@@ -43,8 +43,6 @@
   function reveal(button) {
     const source = button.dataset.network;
     const expanded = button.getAttribute("aria-expanded") === "true";
-    const current = linkedReels.querySelector(".linked-player");
-    const number = current ? Number(current.dataset.position) : 0;
     collapseLinkedReels();
     if (expanded) return;
 
@@ -55,7 +53,10 @@
       const cover = tile({ ...clip, brand: names[source], embed: true }, () => showClip(source, i));
       linkedReels.append(cover);
     });
-    showClip(source, number);
+    const last = linkedReels.lastElementChild;
+    const fits = last.getBoundingClientRect().bottom - extraReelsCard.getBoundingClientRect().top < window.innerHeight;
+    const target = fits ? last : linkedReels.firstElementChild;
+    target.scrollIntoView({ block: "nearest", behavior: reduceMotion.matches ? "instant" : "smooth" });
   }
 
   for (const button of switches) button.onclick = () => reveal(button);
@@ -69,7 +70,6 @@
     const cover = linkedReels.children[number];
     const clip = clips[number];
     const card = el("div", "tile linked-player");
-    card.dataset.position = number;
     const frame = el("iframe", "frame");
     frame.title = names[source] + " · " + clip.title + " · " + (number + 1) + " из " + clips.length;
     const notice = el("p", "linked-notice");
@@ -113,10 +113,7 @@
     });
     if (inView && resumeAt === undefined) {
       // Не уводим зрителя назад, если он уже ушёл из галереи.
-      const last = linkedReels.lastElementChild;
-      const fits = last.getBoundingClientRect().bottom - extraReelsCard.getBoundingClientRect().top < window.innerHeight;
-      const target = fits && !previous ? last : card;
-      target.scrollIntoView({ block: "nearest", behavior: reduceMotion.matches ? "instant" : "smooth" });
+      card.scrollIntoView({ block: "nearest", behavior: reduceMotion.matches ? "instant" : "smooth" });
     }
 
     const active = () => activePlayer === frame && frame.isConnected;
@@ -204,6 +201,6 @@
           },
         },
       });
-    }).catch(() => status("Автопереход недоступен. Переключайте ролики стрелками."));
+    }).catch(() => status("Автопереход недоступен. Нажмите на обложку следующего ролика."));
   }
 })();
