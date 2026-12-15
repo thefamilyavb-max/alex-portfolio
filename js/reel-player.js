@@ -13,7 +13,7 @@
   const prev = dialog.querySelector(".reel-prev");
   const next = dialog.querySelector(".reel-next");
   const switches = dialog.querySelectorAll("[data-network]");
-  let network, position, player, timer;
+  let network, position, player, timer, progressTimer;
 
   // Пока зритель не выбрал площадку, страница не обращается к её серверам.
   let youtubeReady;
@@ -37,6 +37,7 @@
 
   function clearPlayer() {
     clearTimeout(timer);
+    clearInterval(progressTimer);
     player?.destroy();
     player = null;
     screen.replaceChildren();
@@ -57,7 +58,7 @@
       : "https://youtube.com/shorts/" + clip.youtube;
   }
 
-  function showClip(source, number) {
+  function showClip(source, number, resumeAt) {
     if (number < 0 || number >= clips.length) return;
     clearPlayer();
     network = source;
@@ -75,6 +76,7 @@
         "&id=" + id + "&hd=2&autoplay=1&loop=0&js_api=1";
     } else {
       const params = new URLSearchParams({ autoplay: 1, playsinline: 1, enablejsapi: 1, rel: 0 });
+      if (resumeAt > 0) params.set("start", Math.floor(resumeAt));
       if (location.protocol !== "file:") params.set("origin", location.origin);
       frame.src = "https://www.youtube.com/embed/" + clip.youtube + "?" + params;
     }
@@ -94,7 +96,18 @@
     function failed() {
       status("Ролик не загрузился. Выберите другую площадку или откройте оригинал.");
     }
-    timer = setTimeout(() => status("Если видео не запускается, смените площадку или откройте оригинал."), 12000);
+    function retryFailed() {
+      if (!active()) return;
+      if (number + 1 === clips.length) return failed();
+      status("YouTube прервал видео. Через 5 секунд откроется следующий ролик. Этот можно посмотреть в VK.");
+      timer = setTimeout(advance, 5000);
+    }
+    if (resumeAt !== undefined) {
+      status("Восстанавливаю воспроизведение…");
+      timer = setTimeout(retryFailed, 12000);
+    } else {
+      timer = setTimeout(() => status("Если видео не запускается, смените площадку или откройте оригинал."), 12000);
+    }
     if (source === "vk") {
       // Клипы VK присылают looped даже при loop=0. SDK не передаёт это событие.
       const origin = new URL(frame.src).origin;
@@ -114,12 +127,29 @@
       player = { destroy: () => window.removeEventListener("message", receive) };
       return;
     }
+    let lastTime = 0;
     loadYouTube().then(() => {
       if (!active()) return;
       player = new YT.Player(frame, {
         events: {
-          onReady: () => status(),
+          onReady: ({ target }) => {
+            if (!active()) return;
+            if (resumeAt !== undefined) target.playVideo();
+            else status();
+            progressTimer = setInterval(() => {
+              const time = target.getCurrentTime();
+              const duration = target.getDuration();
+              // Некоторые Shorts вместо ended сразу начинают повтор.
+              if (duration > 3 && lastTime >= duration - 1.5 && time < 1.5 &&
+                  target.getPlayerState() === YT.PlayerState.PLAYING) {
+                if (number + 1 < clips.length) advance();
+                else target.pauseVideo();
+              }
+              lastTime = time;
+            }, 500);
+          },
           onStateChange: ({ data }) => {
+            if (!active()) return;
             if (data === YT.PlayerState.ENDED) advance();
             if (data === YT.PlayerState.PLAYING) status();
           },
@@ -128,7 +158,14 @@
             target.mute();
             target.playVideo();
           },
-          onError: failed,
+          onError: ({ data }) => {
+            if (!active()) return;
+            clearInterval(progressTimer);
+            // При сбое HTML5-плеера повторяем загрузку один раз с последней позиции.
+            if (data !== 5) return failed();
+            if (resumeAt === undefined) showClip(source, number, lastTime || 0);
+            else retryFailed();
+          },
         },
       });
     }).catch(() => status("Автопереход недоступен. Переключайте ролики стрелками."));
