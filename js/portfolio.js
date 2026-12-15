@@ -175,7 +175,8 @@ function display(direction = 0) {
 
 // Открытие работы с первого кадра.
 function openItem(item) {
-  activePlayer?.pause();
+  if (activePlayer instanceof HTMLVideoElement) activePlayer.pause();
+  else restoreCover?.();
   current = item;
   index = 0;
   document.querySelector("#view-title").textContent = item.brand + " · " + item.title;
@@ -247,8 +248,19 @@ viewer.onkeydown = (e) => {
 let activePlayer;
 let restoreCover;
 
-function playInCard(button, item) {
+function mountPlayer(button, card, player, stop) {
   restoreCover?.();
+  button.replaceWith(card);
+  activePlayer = player;
+  restoreCover = () => {
+    activePlayer = null;
+    restoreCover = null;
+    stop();
+    card.replaceWith(button);
+  };
+}
+
+function playInCard(button, item) {
   const card = el("div", item.clips ? "series-tile" : "tile");
   const player = el("video", "frame inline-video");
   player.controls = true;
@@ -257,14 +269,7 @@ function playInCard(button, item) {
   player.tabIndex = 0;
   player.setAttribute("aria-label", item.brand + " · " + item.title);
   card.append(player);
-  button.replaceWith(card);
-  activePlayer = player;
-  restoreCover = () => {
-    player.pause();
-    card.replaceWith(button);
-    restoreCover = null;
-    activePlayer = null;
-  };
+  mountPlayer(button, card, player, () => player.pause());
 
   // В видеосерии каждый эпизод доступен со своей кнопки под плеером.
   let clipIndex = 0;
@@ -295,7 +300,7 @@ function playInCard(button, item) {
 }
 
 // Вертикальная карточка Reels с обложкой и кнопкой воспроизведения.
-function tile(item) {
+function tile(item, onPlay = playInCard) {
   const button = el("button", "tile");
   button.setAttribute("aria-label", "Открыть: " + item.brand + " · " + item.title);
   const frame = el("span", "frame" + (item.stat ? " stat" : ""));
@@ -304,14 +309,14 @@ function tile(item) {
   img.alt = item.title;
   img.loading = "lazy";
   frame.append(img);
-  if (item.video) {
+  if (item.video || item.embed) {
     const play = el("span", "play");
     play.setAttribute("aria-hidden", "true");
     frame.append(play);
   }
   frame.append(el("span", "tag", item.tag));
   button.append(frame);
-  button.onclick = () => playInCard(button, item);
+  button.onclick = () => onPlay(button, item);
   return button;
 }
 
@@ -364,8 +369,18 @@ function documentTile(item) {
 // Фильтры форматов на главной странице.
 const filters = document.querySelector("#filters");
 const extraReelsCard = document.querySelector("#more-reels");
+const linkedReels = document.querySelector("#linked-reels");
+function collapseLinkedReels() {
+  if (!linkedReels) return;
+  if (linkedReels.contains(activePlayer)) restoreCover();
+  linkedReels.replaceChildren();
+  linkedReels.hidden = true;
+  for (const button of extraReelsCard.querySelectorAll("[data-network]"))
+    button.setAttribute("aria-expanded", "false");
+}
 function select(format) {
   if (activePlayer?.closest("#gallery")) restoreCover();
+  collapseLinkedReels();
   for (const b of filters.children)
     b.setAttribute("aria-pressed", String(b.dataset.format === format));
   const gallery = document.querySelector("#gallery");
@@ -376,7 +391,7 @@ function select(format) {
       return format === "Reels" ? tile(it) : seriesTile(it, format === "Сторис");
     }),
   );
-  if (format === "Reels" && extraReelsCard) gallery.append(extraReelsCard);
+  if (format === "Reels" && extraReelsCard) gallery.append(extraReelsCard, linkedReels);
 }
 if (filters)
   for (const format of Object.keys(collections)) {

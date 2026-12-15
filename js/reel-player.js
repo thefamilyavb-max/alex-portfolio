@@ -1,19 +1,24 @@
-// Каждая строка — один ролик на двух площадках в порядке показа.
+// Пары VK и YouTube идут в одном порядке. На сайте хранятся только обложки.
 (() => {
   const clips = [
-    { vk: "-222835803_456239166", youtube: "aHlZeokU9-I" },
-    { vk: "-222835803_456239171", youtube: "ykPE2tT86gs" },
-    { vk: "-222835803_456239177", youtube: "K3m9AiA-tec" },
+    {
+      vk: "-222835803_456239166", youtube: "aHlZeokU9-I",
+      poster: "media/reel-bronoskins.jpg", tag: "Имиджевый",
+      title: "BRONOSKINS · Защита смартфона",
+    },
+    {
+      vk: "-222835803_456239171", youtube: "ykPE2tT86gs",
+      poster: "media/reel-presenter.jpg", tag: "Имиджевый",
+      title: "Знакомство с ведущим",
+    },
+    {
+      vk: "-222835803_456239177", youtube: "K3m9AiA-tec",
+      poster: "media/reel-expert.jpg", tag: "Экспертный",
+      title: "Экспертный ролик на выезде",
+    },
   ];
   const names = { vk: "VK", youtube: "YouTube" };
-  const dialog = document.querySelector("#reel-player");
-  const screen = dialog.querySelector(".reel-screen");
-  const notice = dialog.querySelector(".reel-notice");
-  const original = dialog.querySelector(".reel-original");
-  const prev = dialog.querySelector(".reel-prev");
-  const next = dialog.querySelector(".reel-next");
-  const switches = dialog.querySelectorAll("[data-network]");
-  let network, position, player, timer, progressTimer;
+  const switches = extraReelsCard.querySelectorAll("[data-network]");
 
   // Пока зритель не выбрал площадку, страница не обращается к её серверам.
   let youtubeReady;
@@ -35,41 +40,61 @@
     return youtubeReady;
   }
 
-  function clearPlayer() {
-    clearTimeout(timer);
-    clearInterval(progressTimer);
-    player?.destroy();
-    player = null;
-    screen.replaceChildren();
-    notice.hidden = true;
+  function reveal(button) {
+    const source = button.dataset.network;
+    const expanded = button.getAttribute("aria-expanded") === "true";
+    const current = linkedReels.querySelector(".linked-player");
+    const number = current ? Number(current.dataset.position) : 0;
+    collapseLinkedReels();
+    if (expanded) return;
+
+    button.setAttribute("aria-expanded", "true");
+    linkedReels.setAttribute("aria-label", "Ролики из " + names[source]);
+    linkedReels.hidden = false;
+    clips.forEach((clip, i) => {
+      const cover = tile({ ...clip, brand: names[source], embed: true }, () => showClip(source, i));
+      linkedReels.append(cover);
+    });
+    showClip(source, number);
   }
 
-  function updateControls() {
-    const clip = clips[position];
-    switches.forEach(button => {
-      button.setAttribute("aria-pressed", String(button.dataset.network === network));
-    });
-    prev.disabled = position === 0;
-    next.disabled = position === clips.length - 1;
-    dialog.querySelector(".reel-progress").textContent = (position + 1) + " / " + clips.length;
-    original.firstElementChild.textContent = "Открыть в " + names[network];
-    original.href = network === "vk"
-      ? "https://vk.ru/clip" + clip.vk
-      : "https://youtube.com/shorts/" + clip.youtube;
-  }
+  for (const button of switches) button.onclick = () => reveal(button);
 
   function showClip(source, number, resumeAt) {
-    if (number < 0 || number >= clips.length) return;
-    clearPlayer();
-    network = source;
-    position = number;
-    updateControls();
+    if (number >= clips.length || linkedReels.hidden) return;
+    const previous = linkedReels.querySelector(".linked-player");
+    const inView = !previous || (previous.getBoundingClientRect().bottom > 0 &&
+      previous.getBoundingClientRect().top < window.innerHeight);
+    restoreCover?.();
+    const cover = linkedReels.children[number];
+    const clip = clips[number];
+    const card = el("div", "tile linked-player");
+    card.dataset.position = number;
+    const frame = el("iframe", "frame");
+    frame.title = names[source] + " · " + clip.title + " · " + (number + 1) + " из " + clips.length;
+    const notice = el("p", "linked-notice");
+    notice.hidden = true;
+    notice.setAttribute("role", "status");
+    const tools = el("div", "linked-tools");
+    const original = el("a", "", names[source]);
+    original.href = source === "vk"
+      ? "https://vk.ru/clip" + clip.vk
+      : "https://youtube.com/shorts/" + clip.youtube;
+    original.target = "_blank";
+    original.rel = "noopener";
+    original.setAttribute("aria-label", "Открыть в " + names[source]);
+    original.append(el("span", "link-arrow"));
+    const close = el("button", "", "×");
+    close.setAttribute("aria-label", "Закрыть ролик");
+    close.onclick = () => {
+      restoreCover();
+      cover.focus({ preventScroll: true });
+    };
+    tools.append(original, close);
+    card.append(frame, notice, tools);
 
-    const frame = document.createElement("iframe");
-    frame.title = names[source] + " · Ролик " + (number + 1) + " из " + clips.length;
     frame.allow = "autoplay; fullscreen; encrypted-media; picture-in-picture";
     frame.referrerPolicy = "strict-origin-when-cross-origin";
-    const clip = clips[number];
     if (source === "vk") {
       const [owner, id] = clip.vk.split("_");
       frame.src = "https://vkvideo.ru/video_ext.php?oid=" + owner +
@@ -80,10 +105,21 @@
       if (location.protocol !== "file:") params.set("origin", location.origin);
       frame.src = "https://www.youtube.com/embed/" + clip.youtube + "?" + params;
     }
-    screen.append(frame);
+    let player, timer, progressTimer;
+    mountPlayer(cover, card, frame, () => {
+      clearTimeout(timer);
+      clearInterval(progressTimer);
+      player?.destroy();
+    });
+    if (inView && resumeAt === undefined) {
+      // Не уводим зрителя назад, если он уже ушёл из галереи.
+      const last = linkedReels.lastElementChild;
+      const fits = last.getBoundingClientRect().bottom - extraReelsCard.getBoundingClientRect().top < window.innerHeight;
+      const target = fits && !previous ? last : card;
+      target.scrollIntoView({ block: "nearest", behavior: reduceMotion.matches ? "instant" : "smooth" });
+    }
 
-    // Поздние события предыдущего ролика не должны менять текущий.
-    const active = () => dialog.open && screen.firstElementChild === frame;
+    const active = () => activePlayer === frame && frame.isConnected;
     function status(message = "") {
       if (!active()) return;
       clearTimeout(timer);
@@ -170,35 +206,4 @@
       });
     }).catch(() => status("Автопереход недоступен. Переключайте ролики стрелками."));
   }
-
-  extraReelsCard.querySelectorAll("[data-network]").forEach(link => {
-    link.addEventListener("click", event => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !dialog.showModal) return;
-      event.preventDefault();
-      restoreCover?.();
-      dialog.showModal();
-      showClip(link.dataset.network, 0);
-    });
-  });
-  switches.forEach(button => {
-    button.onclick = () => {
-      if (button.dataset.network !== network) showClip(button.dataset.network, position);
-    };
-  });
-  prev.onclick = () => showClip(network, position - 1);
-  next.onclick = () => showClip(network, position + 1);
-  dialog.querySelector(".reel-close").onclick = () => dialog.close();
-  dialog.addEventListener("close", () => {
-    if (!dialog.open) clearPlayer();
-  });
-  dialog.addEventListener("keydown", event => {
-    if (event.key === "ArrowLeft") prev.click();
-    if (event.key === "ArrowRight") next.click();
-  });
-  dialog.addEventListener("click", event => {
-    if (event.target !== dialog) return;
-    const rect = dialog.getBoundingClientRect();
-    if (event.clientX < rect.left || event.clientX > rect.right ||
-        event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
-  });
 })();

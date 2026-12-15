@@ -296,7 +296,7 @@ footer h2 {
   object-fit: cover;
   transition: transform 0.35s;
 }
-/* Последняя обложка Reels. Размеры зависят от ширины ячейки галереи. */
+/* Выбор площадки занимает одну ячейку галереи Reels. */
 #more-reels {
   container-type: inline-size;
 }
@@ -323,7 +323,10 @@ footer h2 {
   margin: auto 0 5cqi;
   font-size: clamp(0.75rem, 6.6cqi, 1rem);
 }
-#more-reels a {
+#more-reels button {
+  font-family: inherit;
+  padding: 0;
+  border: none;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -335,103 +338,72 @@ footer h2 {
   min-height: max(44px, 18cqi);
   border-radius: 50px;
 }
-#more-reels a + a {
+#more-reels button + button {
   margin-top: 3cqi;
 }
-#more-reels a:hover {
+#more-reels button:hover {
   background: #e8f0ff;
-  text-decoration: none;
+}
+#more-reels button[aria-expanded="true"] {
+  background: var(--dark);
+  color: white;
+}
+#more-reels button[aria-expanded="true"]::after {
+  content: "";
+  flex-shrink: 0;
+  width: 0.4em;
+  height: 0.4em;
+  border: solid currentColor;
+  border-width: 1.5px 1.5px 0 0;
+  transform: translateY(25%) rotate(-45deg);
 }
 #more-reels svg {
   width: 1.4em;
   height: 1.4em;
 }
-
-/* Выбор площадки и навигация находятся за границами встроенного видео. */
-#reel-player {
-  width: min(440px, max(300px, calc((100dvh - 128px) * 9 / 16)));
-  max-height: 97dvh;
-  overflow: auto;
-  background: var(--dark);
-  border-radius: 14px;
+#linked-reels:not([hidden]) {
+  display: contents;
 }
-.reel-toolbar,
-.reel-toolbar [role="group"],
-.reel-toolbar button,
-.reel-original {
+#gallery:not(.series-grid) {
+  align-items: start;
+}
+/* У обложек Shorts по бокам есть поля. Оставляем в кадре вертикальную часть. */
+#linked-reels img {
+  scale: 1.15;
+}
+.linked-player iframe {
+  width: 100%;
+  height: auto;
+  border: 0;
+  background: #10131a;
+}
+.linked-tools {
   display: flex;
   align-items: center;
-}
-.reel-toolbar {
   justify-content: space-between;
-  gap: 4px;
-  padding: 6px 8px;
+  color: var(--blue);
   font-size: 0.875rem;
   font-weight: 600;
 }
-.reel-toolbar button {
+.linked-tools a,
+.linked-tools button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.linked-tools button {
+  color: inherit;
   justify-content: center;
-  color: white;
   background: transparent;
   border: none;
-  border-radius: 28px;
+  padding: 0;
   min-width: 44px;
-  min-height: 44px;
-  padding-inline: 10px;
+  font-size: 1.4rem;
 }
-.reel-toolbar button:hover:enabled {
-  background: #ffffff21;
-}
-.reel-toolbar button[aria-pressed="true"],
-.reel-toolbar button[aria-pressed="true"]:hover {
-  background: var(--blue);
-}
-.reel-toolbar button[data-network] {
-  padding-inline: 16px;
-}
-.reel-toolbar button:disabled {
-  opacity: 0.35;
-  cursor: default;
-}
-.reel-toolbar svg {
-  width: 20px;
-  height: 20px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.reel-toolbar :focus-visible {
-  outline-offset: 1px;
-}
-.reel-progress {
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-.reel-original {
-  min-height: 44px;
-  padding-left: 6px;
-}
-.reel-screen {
-  width: 100%;
-  aspect-ratio: 9 / 16;
-  max-height: max(200px, 100dvh - 128px);
-  background: black;
-}
-.reel-screen iframe {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border: none;
-}
-.reel-notice {
-  margin: 10px 14px 0;
-  font-size: 0.875rem;
+.linked-notice {
+  font-size: 0.85rem;
   line-height: 1.4;
-}
-#reel-player:has(.reel-notice:not([hidden])) .reel-screen {
-  max-height: max(200px, 100dvh - 206px);
+  margin: 8px 0 0;
 }
 /* Плеер занимает место обложки и сохраняет пропорции видео. */
 .inline-video {
