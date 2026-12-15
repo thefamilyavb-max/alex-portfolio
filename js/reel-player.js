@@ -73,7 +73,8 @@
     },
   ];
   const names = { vk: "VK", youtube: "YouTube" };
-  const switches = extraReelsCard.querySelectorAll("[data-network]");
+  const picker = document.querySelector("[data-player-picker]");
+  const switches = (picker || extraReelsCard).querySelectorAll("[data-network]");
 
   // Загружаем плеер только после нажатия на обложку ролика.
   let youtubeReady;
@@ -95,26 +96,63 @@
     return youtubeReady;
   }
 
-  function reveal(button) {
-    const source = button.dataset.network;
-    const expanded = button.getAttribute("aria-expanded") === "true";
-    collapseLinkedReels();
-    if (expanded) return;
-
-    button.setAttribute("aria-expanded", "true");
+  function showCovers(source) {
     linkedReels.setAttribute("aria-label", "Ролики из " + names[source]);
     linkedReels.hidden = false;
     clips.forEach((clip, i) => {
       const cover = tile({ ...clip, brand: names[source], embed: true }, () => showClip(source, i));
       linkedReels.append(cover);
     });
+  }
+
+  function reveal(button) {
+    const expanded = button.getAttribute("aria-expanded") === "true";
+    collapseLinkedReels();
+    if (expanded) return;
+    button.setAttribute("aria-expanded", "true");
+    showCovers(button.dataset.network);
     const last = linkedReels.lastElementChild;
     const fits = last.getBoundingClientRect().bottom - extraReelsCard.getBoundingClientRect().top < window.innerHeight;
     const target = fits ? last : linkedReels.firstElementChild;
     target.scrollIntoView({ block: "nearest", behavior: reduceMotion.matches ? "instant" : "smooth" });
   }
 
-  for (const button of switches) button.onclick = () => reveal(button);
+  // В отдельной подборке все работы сразу видны. Меняется только плеер клипов.
+  if (picker) {
+    showCovers(picker.querySelector('[aria-pressed="true"]').dataset.network);
+    linkedReels.after(...reels.map(item => tile(item, showUpload)));
+    for (const button of switches) {
+      button.onclick = () => {
+        if (button.getAttribute("aria-pressed") === "true") return;
+        if (linkedReels.contains(activePlayer)) restoreCover();
+        for (const choice of switches)
+          choice.setAttribute("aria-pressed", String(choice === button));
+        linkedReels.replaceChildren();
+        showCovers(button.dataset.network);
+      };
+    }
+  } else {
+    for (const button of switches) button.onclick = () => reveal(button);
+  }
+
+  function closeButton(cover) {
+    const close = el("button", "", "×");
+    close.setAttribute("aria-label", "Закрыть ролик");
+    close.onclick = () => {
+      restoreCover();
+      cover.focus({ preventScroll: true });
+      if (picker) cover.scrollIntoView({ block: "nearest", behavior: "instant" });
+    };
+    return close;
+  }
+
+  function showUpload(cover, item) {
+    const card = playInCard(cover, item);
+    const tools = el("div", "linked-tools");
+    tools.append(el("span", "", item.tag), closeButton(cover));
+    card.append(tools);
+    card.scrollIntoView({ block: "nearest", behavior: reduceMotion.matches ? "instant" : "smooth" });
+  }
 
   function showClip(source, number, resumeAt) {
     if (number >= clips.length || linkedReels.hidden) return;
@@ -139,13 +177,7 @@
     original.rel = "noopener";
     original.setAttribute("aria-label", "Открыть в " + names[source]);
     original.append(el("span", "link-arrow"));
-    const close = el("button", "", "×");
-    close.setAttribute("aria-label", "Закрыть ролик");
-    close.onclick = () => {
-      restoreCover();
-      cover.focus({ preventScroll: true });
-    };
-    tools.append(original, close);
+    tools.append(original, closeButton(cover));
     card.append(frame, notice, tools);
 
     frame.allow = "autoplay; fullscreen; encrypted-media; picture-in-picture";

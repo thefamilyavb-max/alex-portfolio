@@ -183,66 +183,69 @@ function openItem(item) {
   viewer.showModal();
   display();
 }
-document.querySelector("#close").onclick = () => viewer.close();
-viewer.addEventListener("close", () => {
-  stage.replaceChildren();
-  current = null;
-});
-viewer.addEventListener("click", (event) => {
-  const r = viewer.getBoundingClientRect();
-  if (
-    event.target === viewer &&
-    (event.clientX < r.left ||
-      event.clientX > r.right ||
-      event.clientY < r.top ||
-      event.clientY > r.bottom)
-  )
-    viewer.close();
-});
 
-// Переход к соседнему кадру в пределах серии.
-function step(delta) {
-  if (!current?.images) return;
-  const next = index + delta;
-  if (next >= 0 && next < current.images.length) {
-    index = next;
-    display(delta);
+if (viewer) {
+  document.querySelector("#close").onclick = () => viewer.close();
+  viewer.addEventListener("close", () => {
+    stage.replaceChildren();
+    current = null;
+  });
+  viewer.addEventListener("click", (event) => {
+    const r = viewer.getBoundingClientRect();
+    if (
+      event.target === viewer &&
+      (event.clientX < r.left ||
+        event.clientX > r.right ||
+        event.clientY < r.top ||
+        event.clientY > r.bottom)
+    )
+      viewer.close();
+  });
+
+  // Переход к соседнему кадру в пределах серии.
+  function step(delta) {
+    if (!current?.images) return;
+    const next = index + delta;
+    if (next >= 0 && next < current.images.length) {
+      index = next;
+      display(delta);
+    }
   }
-}
 
-// Горизонтальный свайп перелистывает серию на сенсорном экране.
-let touchStart;
-stage.addEventListener(
-  "touchstart",
-  (event) => {
-    touchStart =
-      current?.images && event.touches.length === 1 ? event.touches[0] : null;
-  },
-  { passive: true },
-);
-stage.addEventListener("touchcancel", () => {
-  touchStart = null;
-});
-stage.addEventListener(
-  "touchend",
-  (event) => {
-    if (!touchStart) return;
-    const touch = event.changedTouches[0];
-    const dx = touch.clientX - touchStart.clientX;
-    const dy = touch.clientY - touchStart.clientY;
-    if (Math.abs(dx) > 45 && Math.abs(dx) > 1.5 * Math.abs(dy)) step(dx < 0 ? 1 : -1);
+  // Горизонтальный свайп перелистывает серию на сенсорном экране.
+  let touchStart;
+  stage.addEventListener(
+    "touchstart",
+    (event) => {
+      touchStart =
+        current?.images && event.touches.length === 1 ? event.touches[0] : null;
+    },
+    { passive: true },
+  );
+  stage.addEventListener("touchcancel", () => {
     touchStart = null;
-  },
-  { passive: true },
-);
-document.querySelector("#prev").onclick = () => step(-1);
-document.querySelector("#next").onclick = () => step(1);
-viewer.onkeydown = (e) => {
-  if (["ArrowLeft", "ArrowRight"].includes(e.key) && current?.images) {
-    e.preventDefault();
-    step(e.key === "ArrowLeft" ? -1 : 1);
-  }
-};
+  });
+  stage.addEventListener(
+    "touchend",
+    (event) => {
+      if (!touchStart) return;
+      const touch = event.changedTouches[0];
+      const dx = touch.clientX - touchStart.clientX;
+      const dy = touch.clientY - touchStart.clientY;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > 1.5 * Math.abs(dy)) step(dx < 0 ? 1 : -1);
+      touchStart = null;
+    },
+    { passive: true },
+  );
+  document.querySelector("#prev").onclick = () => step(-1);
+  document.querySelector("#next").onclick = () => step(1);
+  viewer.onkeydown = (e) => {
+    if (["ArrowLeft", "ArrowRight"].includes(e.key) && current?.images) {
+      e.preventDefault();
+      step(e.key === "ArrowLeft" ? -1 : 1);
+    }
+  };
+}
 
 // Один плеер на странице. При переключении предыдущая обложка возвращается на место.
 let activePlayer;
@@ -297,6 +300,7 @@ function playInCard(button, item) {
   }
   playClip(0);
   player.focus({ preventScroll: true });
+  return card;
 }
 
 // Вертикальная карточка Reels с обложкой и кнопкой воспроизведения.
