@@ -296,6 +296,143 @@ footer h2 {
   object-fit: cover;
   transition: transform 0.35s;
 }
+/* Последняя обложка Reels. Размеры зависят от ширины ячейки галереи. */
+#more-reels {
+  container-type: inline-size;
+}
+#more-reels .frame {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 10cqi 8cqi 8cqi;
+  background: var(--blue);
+  color: white;
+}
+#more-reels h3 {
+  font-size: 15.6cqi;
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+  margin: 0;
+}
+#more-reels em {
+  display: block;
+  color: #d7e5ff;
+  font-size: 1.65em;
+}
+#more-reels p {
+  margin: auto 0 5cqi;
+  font-size: clamp(0.75rem, 6.6cqi, 1rem);
+}
+#more-reels a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  background: white;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: clamp(0.8rem, 7.6cqi, 1.1rem);
+  min-height: max(44px, 18cqi);
+  border-radius: 50px;
+}
+#more-reels a + a {
+  margin-top: 3cqi;
+}
+#more-reels a:hover {
+  background: #e8f0ff;
+  text-decoration: none;
+}
+#more-reels svg {
+  width: 1.4em;
+  height: 1.4em;
+}
+
+/* Выбор площадки и навигация находятся за границами встроенного видео. */
+#reel-player {
+  width: min(440px, max(300px, calc((100dvh - 128px) * 9 / 16)));
+  max-height: 97dvh;
+  overflow: auto;
+  background: var(--dark);
+  border-radius: 14px;
+}
+.reel-toolbar,
+.reel-toolbar [role="group"],
+.reel-toolbar button,
+.reel-original {
+  display: flex;
+  align-items: center;
+}
+.reel-toolbar {
+  justify-content: space-between;
+  gap: 4px;
+  padding: 6px 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.reel-toolbar button {
+  justify-content: center;
+  color: white;
+  background: transparent;
+  border: none;
+  border-radius: 28px;
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: 10px;
+}
+.reel-toolbar button:hover:enabled {
+  background: #ffffff21;
+}
+.reel-toolbar button[aria-pressed="true"],
+.reel-toolbar button[aria-pressed="true"]:hover {
+  background: var(--blue);
+}
+.reel-toolbar button[data-network] {
+  padding-inline: 16px;
+}
+.reel-toolbar button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.reel-toolbar svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.reel-toolbar :focus-visible {
+  outline-offset: 1px;
+}
+.reel-progress {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.reel-original {
+  min-height: 44px;
+  padding-left: 6px;
+}
+.reel-screen {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  max-height: max(200px, 100dvh - 128px);
+  background: black;
+}
+.reel-screen iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+.reel-notice {
+  margin: 10px 14px 0;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+#reel-player:has(.reel-notice:not([hidden])) .reel-screen {
+  max-height: max(200px, 100dvh - 206px);
+}
 /* Плеер занимает место обложки и сохраняет пропорции видео. */
 .inline-video {
   width: 100%;

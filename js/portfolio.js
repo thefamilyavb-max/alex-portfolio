@@ -363,6 +363,7 @@ function documentTile(item) {
 
 // Фильтры форматов на главной странице.
 const filters = document.querySelector("#filters");
+const extraReelsCard = document.querySelector("#more-reels");
 function select(format) {
   if (activePlayer?.closest("#gallery")) restoreCover();
   for (const b of filters.children)
@@ -375,6 +376,7 @@ function select(format) {
       return format === "Reels" ? tile(it) : seriesTile(it, format === "Сторис");
     }),
   );
+  if (format === "Reels" && extraReelsCard) gallery.append(extraReelsCard);
 }
 if (filters)
   for (const format of Object.keys(collections)) {
